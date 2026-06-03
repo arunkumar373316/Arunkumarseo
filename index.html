@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arun Kumar | SEO Off-Page Portfolio</title>
+  <meta name="description" content="Responsive SEO off-page portfolio website for Arun Kumar, digital marketing fresher with internship experience in SEO and social media." />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-soft: #121933;
+      --card: rgba(255,255,255,0.08);
+      --card-border: rgba(255,255,255,0.14);
+      --text: #eef2ff;
+      --muted: #b6c0e0;
+      --accent: #6ee7b7;
+      --accent-2: #60a5fa;
+      --accent-3: #f59e0b;
+      --shadow: 0 20px 45px rgba(0,0,0,0.28);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(96,165,250,0.16), transparent 30%),
+        radial-gradient(circle at top right, rgba(110,231,183,0.16), transparent 28%),
+        linear-gradient(180deg, #0b1020 0%, #11162b 45%, #0b1020 100%);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: rgba(11,16,32,0.7);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.2px;
+    }
+
+    .brand span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .hero {
+      padding: 72px 0 44px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero-card,
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      padding: 34px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -10% -20% auto;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(96,165,250,0.26), transparent 60%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(110,231,183,0.12);
+      border: 1px solid rgba(110,231,183,0.24);
+      color: #dffcf0;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 4rem);
+      line-height: 1.08;
+      margin: 0 0 14px;
+      letter-spacing: -0.03em;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.06rem;
+      max-width: 62ch;
+      margin: 0 0 24px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 26px 0 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      transition: 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #34d399);
+      color: #072313;
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(255,255,255,0.14);
+      color: var(--text);
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .mini-stats .item,
+    .info-panel,
+    .service,
+    .timeline-item,
+    .contact-card,
+    .skill-chip,
+    .highlight-box {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+    }
+
+    .mini-stats .item {
+      padding: 16px;
+    }
+
+    .mini-stats strong {
+      display: block;
+      font-size: 1.4rem;
+      margin-bottom: 4px;
+    }
+
+    .mini-stats span {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .side-panel {
+      display: grid;
+      gap: 18px;
+    }
+
+    .card {
+      padding: 24px;
+    }
+
+    .card h3,
+    .section-head h2 {
+      margin: 0 0 10px;
+      line-height: 1.15;
+    }
+
+    .info-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .info-panel {
+      padding: 14px 16px;
+    }
+
+    .label {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #93a4d6;
+      margin-bottom: 3px;
+    }
+
+    .value {
+      font-size: 0.98rem;
+      word-break: break-word;
+    }
+
+    section {
+      padding: 18px 0 22px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 58ch;
+    }
+
+    .services,
+    .skills-grid,
+    .contact-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .services {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .service {
+      padding: 22px;
+    }
+
+    .service .icon {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      font-size: 1.2rem;
+      background: linear-gradient(135deg, rgba(96,165,250,0.25), rgba(110,231,183,0.18));
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .service p,
+    .timeline-item p,
+    .card p,
+    .contact-card p {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .skills-grid {
+      grid-template-columns: repeat(2, 1fr);
+      align-items: start;
+    }
+
+    .skill-box,
+    .timeline,
+    .contact-wrap {
+      display: grid;
+      gap: 16px;
+    }
+
+    .skill-chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-chip {
+      padding: 10px 14px;
+      color: #eaf2ff;
+      font-size: 0.95rem;
+    }
+
+    .timeline-item {
+      padding: 22px;
+      position: relative;
+    }
+
+    .timeline-item .meta {
+      display: inline-flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 8px 0 12px;
+      color: #c9d6ff;
+      font-size: 0.92rem;
+    }
+
+    .bullet-list {
+      margin: 14px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .bullet-list li + li { margin-top: 8px; }
+
+    .highlight-box {
+      padding: 22px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .contact-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contact-card {
+      padding: 18px;
+    }
+
+    .contact-card strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .cta {
+      margin: 20px 0 54px;
+    }
+
+    .cta-box {
+      padding: 30px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(96,165,250,0.18), rgba(110,231,183,0.12));
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .cta-box p { margin: 8px 0 0; color: var(--muted); }
+
+    footer {
+      padding: 18px 0 36px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-inner {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .services,
+      .skills-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mini-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding-top: 42px; }
+      .hero-card, .card, .service, .timeline-item, .cta-box { padding: 20px; }
+      .nav-inner { justify-content: center; }
+      .nav-links { justify-content: center; }
+      h1 { font-size: 2.15rem; }
+      .btn { width: 100%; }
+      .btn-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand">Arun <span>Kumar</span></div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div class="hero-card">
+        <div class="eyebrow">SEO Off-Page Portfolio • Digital Marketing Fresher</div>
+        <h1>I help businesses improve their online visibility with focused off-page SEO support.</h1>
+        <p class="lead">
+          I am Arun Kumar, a B.Com undergraduate with a Digital Marketing Diploma and 3-month SEO internship experience. I am building my first client portfolio in off-page SEO and digital marketing support.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#contact">Hire Me for SEO Support</a>
+          <a class="btn btn-secondary" href="https://www.genspark.ai/api/files/s/V7NWje8E" target="_blank" rel="noopener">View Resume</a>
+        </div>
+        <div class="mini-stats">
+          <div class="item">
+            <strong>3 Months</strong>
+            <span>SEO internship experience</span>
+          </div>
+          <div class="item">
+            <strong>SEO + SMM</strong>
+            <span>Digital marketing skill focus</span>
+          </div>
+          <div class="item">
+            <strong>Delhi</strong>
+            <span>Based in North East Delhi, India</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-panel">
+        <div class="card">
+          <h3>Quick Profile</h3>
+          <p>
+            Passionate about digital marketing, SEO, and off-page strategies. Comfortable with website performance analysis, content submission work, and social media support.
+          </p>
+          <div class="info-list">
+            <div class="info-panel">
+              <div class="label">Email</div>
+              <div class="value"><a href="mailto:arunkumarxyz002@gmail.com">arunkumarxyz002@gmail.com</a></div>
+            </div>
+            <div class="info-panel">
+              <div class="label">Phone</div>
+              <div class="value"><a href="tel:8384059958">8384059958</a></div>
+            </div>
+            <div class="info-panel">
+              <div class="label">LinkedIn</div>
+              <div class="value"><a href="https://www.linkedin.com/in/arun-kumar-30b564292/" target="_blank" rel="noopener">linkedin.com/in/arun-kumar-30b564292</a></div>
+            </div>
+            <div class="info-panel">
+              <div class="label">Location</div>
+              <div class="value">North East Delhi, Delhi, 110053, India</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Why Work With Me</h3>
+          <div class="highlight-box">
+            <div>I understand the basics of SEO, keyword research, backlink activities, and traffic monitoring.</div>
+            <div>I am eager to support growing brands with consistent off-page execution and digital marketing effort.</div>
+            <div>I also have basic knowledge of HTML, CSS, and JavaScript for web-related marketing coordination.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>About Me</h2>
+            <p>A responsive one-page portfolio built from Arun Kumar's resume details for pitching first SEO off-page clients.</p>
+          </div>
+        </div>
+        <div class="card">
+          <p>
+            I am a B.Com undergraduate currently studying at DU SOL and developing my career in digital marketing. My profile combines formal learning in commerce, a Digital Marketing Diploma, and hands-on SEO internship exposure. I am especially interested in off-page SEO, social media support, and improving online presence for brands that want practical and reliable execution.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Services I Can Support</h2>
+            <p>Entry-level support areas based strictly on current resume skills and internship experience.</p>
+          </div>
+        </div>
+        <div class="services">
+          <article class="service">
+            <div class="icon">🔗</div>
+            <h3>Off-Page SEO Activities</h3>
+            <p>Directory submissions, social bookmarking, image sharing, PDF submissions, microblogging, and other content submission work to strengthen online visibility.</p>
+          </article>
+          <article class="service">
+            <div class="icon">📊</div>
+            <h3>SEO Monitoring Support</h3>
+            <p>Using Google Search Console and Google Analytics to observe traffic, impressions, and SEO-related website issues.</p>
+          </article>
+          <article class="service">
+            <div class="icon">🧠</div>
+            <h3>Keyword & Content Support</h3>
+            <p>Basic keyword research with Google Keyword Planner and collaboration support for content strategy and organic traffic growth.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container skills-grid">
+        <div class="card skill-box">
+          <div class="section-head">
+            <div>
+              <h2>Digital Marketing Skills</h2>
+              <p>Tools and platforms mentioned in the resume.</p>
+            </div>
+          </div>
+          <div class="skill-chip-wrap">
+            <div class="skill-chip">Search Engine Optimization (SEO)</div>
+            <div class="skill-chip">Search Engine Marketing (SEM)</div>
+            <div class="skill-chip">Social Media Marketing (SMM)</div>
+            <div class="skill-chip">Social Media Optimization (SMO)</div>
+            <div class="skill-chip">WordPress</div>
+            <div class="skill-chip">Meta Ads</div>
+            <div class="skill-chip">Instagram Ads</div>
+            <div class="skill-chip">Google Ads</div>
+            <div class="skill-chip">Email Marketing</div>
+            <div class="skill-chip">Blogging</div>
+            <div class="skill-chip">Content Writing</div>
+            <div class="skill-chip">Canva</div>
+            <div class="skill-chip">MS Excel</div>
+            <div class="skill-chip">MS Word</div>
+            <div class="skill-chip">Google Analytics</div>
+            <div class="skill-chip">Google Search Console</div>
+            <div class="skill-chip">Google Keyword Planner</div>
+          </div>
+        </div>
+
+        <div class="card skill-box">
+          <div class="section-head">
+            <div>
+              <h2>Additional Strengths</h2>
+              <p>Core qualities and supporting knowledge from the resume.</p>
+            </div>
+          </div>
+          <div class="highlight-box">
+            <div>Website performance analysis for marketing improvement</div>
+            <div>Basic HTML, CSS, and JavaScript knowledge</div>
+            <div>Comfortable with social media platforms</div>
+            <div>Growth mindset and willingness to learn in a dynamic team</div>
+            <div>Languages known: Hindi and English</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Experience & Education</h2>
+            <p>Professional exposure and academic background presented in portfolio style.</p>
+          </div>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item">
+            <h3>SEO Intern — D2S Technologies</h3>
+            <div class="meta"><span>Jul 2024 – Oct 2024</span><span>•</span><span>Internship</span></div>
+            <ul class="bullet-list">
+              <li>Executed off-page SEO techniques including directory submissions, social bookmarking, image sharing, PDF submissions, microblogging, and related content submission activities.</li>
+              <li>Used Google Search Console and Google Analytics to track traffic, impressions, and technical SEO issues.</li>
+              <li>Conducted keyword research with Google Keyword Planner to target relevant search terms.</li>
+              <li>Supported website ranking and domain authority improvement through consistent backlink strategies.</li>
+              <li>Collaborated on content strategy to support organic traffic growth.</li>
+            </ul>
+          </article>
+
+          <!-- <article class="timeline-item">
+            <h3>Bachelor of Commerce (Hon.) — DU SOL, Delhi</h3>
+            <div class="meta"><span>2023 – 2027</span><span>•</span><span>Undergraduate</span></div>
+            <p>Commerce student building a career in digital marketing alongside academic studies.</p>
+          </article> -->
+
+          <!-- <article class="timeline-item">
+            <h3>Personal Details</h3>
+            <div class="meta"><span>Date of Birth: 20 Aug 2005</span></div>
+            <p>Languages known: Hindi and English</p>
+          </article> -->
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container contact-wrap">
+        <div class="section-head">
+          <div>
+            <h2>Contact Me</h2>
+            <p>If you need support for off-page SEO activities, basic SEO monitoring, or digital marketing assistance, I would be happy to connect.</p>
+          </div>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <strong>Email</strong>
+            <p><a href="mailto:arunkumarxyz002@gmail.com">arunkumarxyz002@gmail.com</a></p>
+          </div>
+          <div class="contact-card">
+            <strong>Phone</strong>
+            <p><a href="tel:8384059958">8384059958</a></p>
+          </div>
+          <div class="contact-card">
+            <strong>LinkedIn</strong>
+            <p><a href="https://www.linkedin.com/in/arun-kumar-30b564292/" target="_blank" rel="noopener">View LinkedIn Profile</a></p>
+          </div>
+          <div class="contact-card">
+            <strong>Location</strong>
+            <p>North East Delhi, Delhi, 110053, India</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+
+<!-- SEO Work Showcase Block -->
+<section class="cta" style="padding-top:0;">
+  <div class="container">
+    <div class="cta-box">
+      <div>
+        <h2 style="margin:0;">Here is some work I have done for SEO</h2>
+        <p>You can view the websites and SEO work samples I have optimized and managed.</p>
+      </div>
+      <div class="btn-row" style="margin:0;">
+        <a 
+          class="btn btn-primary" 
+          href="https://docs.google.com/spreadsheets/d/1g5jiav8e6Mht8w2mM45uJUuW5echtiXv/edit?usp=sharing&ouid=106862740713511702424&rtpof=true&sd=true" 
+          target="_blank" 
+          rel="noopener"
+        >
+          View SEO Work
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+    <section class="cta">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2 style="margin:0;">Looking for an SEO Off-Page Executive or Freelancer?</h2>
+            <p>I am ready to begin with entry-level SEO tasks, consistent off-page submissions, and digital marketing support.</p>
+          </div>
+          <div class="btn-row" style="margin:0;">
+            <a class="btn btn-primary" href="mailto:arunkumarxyz002@gmail.com">Email Arun</a>
+            <a class="btn btn-secondary" href="https://www.linkedin.com/in/arun-kumar-30b564292/" target="" rel="noopener">Connect on LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 Arun Kumar • SEO Off-Page Portfolio</div>
+      <div>Responsive single-file HTML portfolio</div>
+    </div>
+  </footer>
+</body>
+</html>
